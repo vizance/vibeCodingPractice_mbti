@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MBTI 人格測試</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div id="welcome-screen" class="screen active">
+            <h1>MBTI 人格測試</h1>
+            <p>這是一個簡化版的 MBTI 人格測試，通過回答一系列問題來了解你的人格類型。</p>
+            <p>測試包含 20 個問題，請根據你的真實感受選擇最符合的選項。</p>
+            <button class="btn-primary" onclick="startTest()">開始測試</button>
+        </div>
+
+        <div id="test-screen" class="screen">
+            <div class="progress-bar">
+                <div id="progress" class="progress-fill"></div>
+            </div>
+            <div class="question-counter">
+                <span id="current-question">1</span> / <span id="total-questions">20</span>
+            </div>
+
+            <div id="question-container">
+                <h2 id="question-text"></h2>
+                <div class="options">
+                    <button class="option-btn" onclick="selectAnswer(1)">非常不同意</button>
+                    <button class="option-btn" onclick="selectAnswer(2)">不同意</button>
+                    <button class="option-btn" onclick="selectAnswer(3)">中立</button>
+                    <button class="option-btn" onclick="selectAnswer(4)">同意</button>
+                    <button class="option-btn" onclick="selectAnswer(5)">非常同意</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="result-screen" class="screen">
+            <h1>你的 MBTI 類型是</h1>
+            <div id="mbti-type" class="mbti-result"></div>
+            <div id="type-description" class="description"></div>
+            <div class="dimensions">
+                <div class="dimension">
+                    <h3>外向 (E) vs 內向 (I)</h3>
+                    <div class="bar-container">
+                        <span class="bar-label">I</span>
+                        <div class="result-bar">
+                            <div id="ei-bar" class="result-bar-fill"></div>
+                        </div>
+                        <span class="bar-label">E</span>
+                    </div>
+                    <p id="ei-text"></p>
+                </div>
+
+                <div class="dimension">
+                    <h3>實感 (S) vs 直覺 (N)</h3>
+                    <div class="bar-container">
+                        <span class="bar-label">S</span>
+                        <div class="result-bar">
+                            <div id="sn-bar" class="result-bar-fill"></div>
+                        </div>
+                        <span class="bar-label">N</span>
+                    </div>
+                    <p id="sn-text"></p>
+                </div>
+
+                <div class="dimension">
+                    <h3>思考 (T) vs 情感 (F)</h3>
+                    <div class="bar-container">
+                        <span class="bar-label">T</span>
+                        <div class="result-bar">
+                            <div id="tf-bar" class="result-bar-fill"></div>
+                        </div>
+                        <span class="bar-label">F</span>
+                    </div>
+                    <p id="tf-text"></p>
+                </div>
+
+                <div class="dimension">
+                    <h3>判斷 (J) vs 感知 (P)</h3>
+                    <div class="bar-container">
+                        <span class="bar-label">J</span>
+                        <div class="result-bar">
+                            <div id="jp-bar" class="result-bar-fill"></div>
+                        </div>
+                        <span class="bar-label">P</span>
+                    </div>
+                    <p id="jp-text"></p>
+                </div>
+            </div>
+
+            <button class="btn-primary" onclick="restartTest()">重新測試</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
